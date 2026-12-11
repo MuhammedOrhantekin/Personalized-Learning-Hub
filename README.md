@@ -1,47 +1,69 @@
-# 🎓 Personalized Learning Hub (Kişiselleştirilmiş Öğrenme Platformu)
+# Personalized Learning Hub
 
-Bu proje, eğitim merkezlerinin öğrenci, eğitmen ve yönetim süreçlerini dijitalleştirmek ve optimize etmek amacıyla geliştirilmiş tam kapsamlı (full-stack) bir web uygulamasıdır. 
+Eğitim merkezlerinde öğrenci, eğitmen ve yönetici süreçlerini yöneten web uygulamasıdır.
 
-## 🚀 Proje Hakkında
+## Genel bakış
+- Öğrenciler, eğitmenler ve yöneticiler için rol bazlı ayrı paneller sunar.
+- Ders oluşturma ve ders rezervasyonu yapmayı sağlar.
+- Yetkinlik değerlendirmesi ve ilerleme takibi sunar.
+- Kaynak ve ödev paylaşımı yapılmasını sağlar.
+- Devamsızlık uyarıları üretir.
 
-Uygulama; öğrencilerin kendilerine uygun eğitmenlerle eşleşmesini, ders programlarını yönetmesini ve gelişimlerini takip etmesini sağlarken; eğitmenlere kaynak yönetimi, yöneticilere ise tüm sistemin denetimi için güçlü araçlar sunar.
+## İçindekiler
+- [Gereksinimler](#gereksinimler)
+- [Kurulum](#kurulum)
+- [Çalıştırma](#çalıştırma)
+- [Yapılandırma](#yapılandırma)
+- [Test](#test)
+- [Proje yapısı](#proje-yapısı)
 
-### Öne Çıkan Teknik Özellikler:
-- **Backend:** Spring Boot kullanılarak **Katmanlı Mimari (Layered Architecture)** prensiplerine uygun geliştirilmiştir (Controller, Service, Repository, DTO, Mapper).
-- **Frontend:** Modüler bileşen yapısı ve merkezi state yönetimi ile **React.js** kullanılarak inşa edilmiştir.
-- **Veritabanı:** İlişkisel veri modellemesi için **PostgreSQL** tercih edilmiştir.
-- **Güvenlik:** Rol tabanlı erişim kontrolü (Student, Tutor, Admin) için özelleştirilmiş **Spring Security** yapılandırması mevcuttur.
-- **Kalite Güvencesi:** İş mantığının (business logic) doğruluğunu sağlamak adına tüm ana servisler için **JUnit 5 ve Mockito** kullanılarak **Unit Testler** yazılmıştır.
+## Gereksinimler
+- Elle çalıştırma için: JDK 17, Node.js ve npm, PostgreSQL
+- Maven kurulumu gerekmez; depodaki `mvnw` kullanılır
+- Testler için: JDK 17 (backend), Node.js ve npm (frontend)
 
-## 🛠️ Kullanılan Teknolojiler
-
-- **Backend:** Java 17, Spring Boot, Spring Data JPA, Spring Security, MapStruct, Maven.
-- **Frontend:** React, React Router, Axios, CSS Modules.
-- **Veritabanı:** PostgreSQL.
-- **Test:** JUnit 5, Mockito.
-
-## ✨ Temel Özellikler
-
-- **Kişiselleştirilmiş Paneller:** Öğrenci, Eğitmen ve Admin rolleri için özelleşmiş kullanıcı arayüzleri.
-- **Ders Yönetimi:** Akıllı ders rezervasyonu, müsaitlik takibi ve otomatik eğitmen atama sistemi.
-- **Gelişim Takibi:** Görsel ilerleme raporları ve yetkinlik değerlendirmeleri (Skill Assessment).
-- **Kaynak Kütüphanesi:** Eğitim materyallerinin paylaşımı ve ödev yönetim merkezi.
-- **Akıllı Bildirimler:** Devamsızlık uyarıları ve sistem bildirimleri ile idari verimlilik.
-
-## 📂 Proje Yapısı
-
-```text
-├── personalized-learning-hub-backend           # Spring Boot REST API
-└── personalized_learning_hub_frontend_react    # React Single Page Application (SPA)
-⚙️ Kurulum ve Çalıştırma
-Backend
-src/main/resources/application.properties dosyasındaki veritabanı ayarlarını yapın.
-
-./mvnw spring-boot:run komutu ile uygulamayı başlatın.
-
-Frontend
-cd personalized_learning_hub_frontend_react
-
+## Kurulum
+```sh
+git clone <depo-adresi>
+cd Personalized-Learning-Hub/personalized_learning_hub_frontend_react
 npm install
+```
+Ardından `personalized-learning-hub-backend/src/main/resources/application.properties` dosyasında veritabanı bağlantısını (adres, kullanıcı adı, parola) kendi PostgreSQL kurulumuna göre düzenle.
 
+## Çalıştırma
+### Elle, parça parça
+1. **Veritabanı**: PostgreSQL'i başlat; varsayılan bağlantı `localhost:5432` üzerindeki `postgres` veritabanıdır.
+2. **Backend** (ayrı terminalde): REST API'yi `http://localhost:8080/api` adresinde açar.
+```sh
+cd personalized-learning-hub-backend
+./mvnw spring-boot:run
+```
+3. **Frontend** (ayrı terminalde): React arayüzünü `http://localhost:3000` adresinde açar.
+```sh
+cd personalized_learning_hub_frontend_react
 npm start
+```
+- İlk açılışta varsayılan yönetici hesabı `admin@gmail.com` e-postasıyla oluşturulur.
+
+## Yapılandırma
+Ayarlar `application.properties` dosyasındadır:
+- `spring.datasource.url`: veritabanı adresi (varsayılan `jdbc:postgresql://localhost:5432/postgres`)
+- `spring.datasource.username`: veritabanı kullanıcısı (varsayılan `postgres`)
+- `spring.datasource.password`: veritabanı parolası
+- `spring.jpa.properties.hibernate.default_schema`: kullanılan şema (varsayılan `personalized-learning-hub`)
+- Diğer: `server.servlet.context-path=/api`, dosya yükleme sınırı 20MB, tablolar `ddl-auto=update` ile oluşturulur.
+- Frontend'in API adresi kodda sabittir (`http://localhost:8080/api`); backend yalnızca `http://localhost:3000` kaynağına CORS izni verir.
+
+## Test
+```sh
+cd personalized-learning-hub-backend
+./mvnw test                  # backend birim testleri
+```
+```sh
+cd personalized_learning_hub_frontend_react
+npm test                     # frontend testleri
+```
+
+## Proje yapısı
+- `personalized-learning-hub-backend/`: Spring Boot REST API (Maven)
+- `personalized_learning_hub_frontend_react/`: React arayüzü
